@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WEATHERLY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero-card">
+      <p class="eyebrow">Minimal weather lookup</p>
+      <h1>WEATHERLY</h1>
+      <p class="intro">
+        Check current conditions for any city and country with a clean, icon-driven interface.
+      </p>
+
+      <form id="weather-form" class="weather-form" novalidate>
+        <div class="field-group api-group">
+          <label for="apiKey">OpenWeather API Key</label>
+          <input id="apiKey" name="apiKey" type="password" placeholder="Enter your API key" autocomplete="off">
+          <p class="field-hint">Your key is used only in this browser session and never stored.</p>
+        </div>
+
+        <div class="input-grid">
+          <div class="field-group">
+            <label for="city">City</label>
+            <input id="city" name="city" type="text" placeholder="e.g. Tokyo" autocomplete="address-level2">
+          </div>
+
+          <div class="field-group">
+            <label for="country">Country</label>
+            <input id="country" name="country" type="text" placeholder="e.g. Japan" autocomplete="country-name">
+          </div>
+        </div>
+
+        <button type="submit" class="primary-button">Get Weather</button>
+        <p id="form-message" class="form-message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="weather-card" class="weather-card hidden" aria-live="polite">
+      <div class="weather-header">
+        <div>
+          <p class="section-label">Current weather</p>
+          <h2 id="location-name">--</h2>
+        </div>
+        <div id="condition-icon" class="condition-icon" aria-hidden="true"></div>
+      </div>
+
+      <div class="temperature-row">
+        <span id="temperature" class="temperature-value">--</span>
+        <span id="condition" class="condition-text">--</span>
+      </div>
+
+      <div class="metrics-grid">
+        <article class="metric-card">
+          <p class="metric-label">Humidity</p>
+          <p id="humidity" class="metric-value">--</p>
+        </article>
+        <article class="metric-card">
+          <p class="metric-label">Wind Speed</p>
+          <p id="wind" class="metric-value">--</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
